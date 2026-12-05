@@ -23,6 +23,11 @@ input,select{width:100%;background:#fbfdfb;border:1px solid var(--line);border-r
 @media(max-width:850px){main{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.side{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}}
 @media(max-width:480px){.catalog-grid{grid-template-columns:1fr}.side{grid-template-columns:1fr}.wrap{padding:10px}.stat{padding:10px}.stat .v{font-size:18px}header{padding:10px}}
 </style>
+
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./empire-icon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#080808">
+<meta name="apple-mobile-web-app-capable" content="yes">
 </head>
 <body>
 <div id="register">
@@ -263,5 +268,13 @@ function sellStock(symbol,shares){let owned=(game.stocks||[]).find(s=>s.symbol==
 
 window.addEventListener('beforeunload',()=>saveGame(false));
 initFilters();loadGame();
+</script>
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js");
+  });
+}
 </script>
 </body></html>

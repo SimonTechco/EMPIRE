@@ -1,0 +1,19 @@
+{
+  "name": "EMPIRE — Rise to Wealth",
+  "short_name": "EMPIRE",
+  "description": "Build your business empire and rise to wealth.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#080808",
+  "theme_color": "#080808",
+  "icons": [
+    {
+      "src": "./empire-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
