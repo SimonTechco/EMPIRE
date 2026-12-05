@@ -8,7 +8,6 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-
     steps:
       - name: Get project files
         uses: actions/checkout@v4
@@ -19,6 +18,9 @@ jobs:
           distribution: temurin
           java-version: '21'
 
+      - name: Install Node dependencies
+        run: npm ci
+
       - name: Install Android SDK packages
         run: |
           SDK_ROOT="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
@@ -28,10 +30,7 @@ jobs:
             exit 1
           fi
           yes | "$SDKMANAGER" --licenses || true
-          "$SDKMANAGER" "platform-tools" "platforms;android-36" "build-tools;36.0.0"
-
-      - name: Install Node dependencies
-        run: npm ci
+          "$SDKMANAGER" "platform-tools" "platforms;android-37" "build-tools;36.0.0"
 
       - name: Build EMPIRE
         run: |
